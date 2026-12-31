@@ -10,7 +10,8 @@ include = ["src/**", "include/**", "Cargo.toml", "README.md", "LICENSE"]
 readme = "README.md"
 
 [lib]
-crate-type = ["rlib", "staticlib"]
+# cdylib: Nova dictation loads tinyasr.dll (Windows) / libtinyasr.so. The C API is behind --features c-api.
+crate-type = ["rlib", "staticlib", "cdylib"]
 
 [features]
 default = ["std"]
